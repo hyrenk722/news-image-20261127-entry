@@ -78,6 +78,11 @@ def storm_panel(draw, x, y, w, h):
     for cx, cy, cw, ch in [(x + 30, y + 18, 180, 34), (x + 260, y + 8, 220, 40),
                            (x + 460, y + 26, 170, 30)]:
         draw.ellipse([cx, cy, cx + cw, cy + ch], fill=(52, 66, 88))
+    # rain streaks first, so the balloon stays clean
+    for i in range(46):
+        rx = x + (i * 137) % (w - 10)
+        ry = y + (i * 53) % (h - 40)
+        draw.line([(rx, ry), (rx - 9, ry + 22)], fill=(200, 215, 230), width=2)
     # giant balloon with basket
     bx, by = x + w // 2 - 20, y + 58
     draw.ellipse([bx - 100, by - 24, bx + 110, by + 116], fill=(244, 197, 66),
@@ -93,11 +98,6 @@ def storm_panel(draw, x, y, w, h):
                   fill=(230, 230, 230), width=2)
     draw.rectangle([bx - 34, gy, bx + 38, gy + 26], fill=(120, 72, 30),
                    outline=(80, 48, 20), width=2)
-    # rain streaks
-    for i in range(46):
-        rx = x + (i * 137) % (w - 10)
-        ry = y + (i * 53) % (h - 40)
-        draw.line([(rx, ry), (rx - 9, ry + 22)], fill=(200, 215, 230), width=2)
     # street + umbrellas
     draw.rectangle([x, y + h - 52, x + w, y + h], fill=(24, 30, 40))
     for ux in (x + 70, x + 190, x + 330, x + 470, x + 560):
